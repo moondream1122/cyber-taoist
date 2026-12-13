@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://8oyd7x3jxw5v"]
+
+[ext_resource type="Script" uid="uid://bcrwo24c4u0ki" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://ckfy2yvas6epf" path="res://scripts/effects/camera_shake.gd" id="3_camera"]
+
+[node name="Main" type="Node2D" unique_id=202455715]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1165900596]
+
+[node name="Arena" type="Node2D" parent="." unique_id=1777165365]
+
+[node name="Player" parent="." unique_id=1356074992 instance=ExtResource("2_player")]
+position = Vector2(240, 150)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1109181478]
+position = Vector2(240, 135)
+script = ExtResource("3_camera")

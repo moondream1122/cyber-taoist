@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/wraith_server.gd" id="1_wraith"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wraith"]
+size = Vector2(88, 128)
+
+[node name="WraithServer" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_wraith")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wraith")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://5mlegajn5g50"]
+
+[ext_resource type="Script" uid="uid://cssf15gskvare" path="res://scripts/lobby/lobby.gd" id="1_lobby"]
+
+[node name="Lobby" type="Node2D" unique_id=2079952963]
+script = ExtResource("1_lobby")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1489665201]

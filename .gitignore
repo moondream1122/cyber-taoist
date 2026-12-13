@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------
+# 《賽博道士：電子符咒》Git 忽略規則（Godot 4.x）
+# 說明：`.import` 側車檔（各資產旁）必須保留，它們記錄匯入設定與 UID；
+#       僅忽略 `.godot/` 快取目錄，符合 Godot 4 官方建議。
+# ---------------------------------------------------------------
+
+# Godot 4+ 引擎快取與平台目錄
+.godot/
+/android/
+export.cfg
+export_presets.cfg
+
+# AI 代理工作區（技能包／暫存，不屬於遊戲專案內容）
+.agents/
+skills-lock.json
+
+# 除錯殘留暫存檔
+tmp_*
+tmp*_*.png
+tmp*_*.png.import
+
+# 開發用外掛的更新暫存
+addons/.godot_ai_update/
+
+# Python 生成器快取
+__pycache__/
+*.pyc
+*.pyo
+
+# 匯出產物（不進版本控制，改用 Release 附件）
+/build/
+/export/
+*.exe
+*.pck
+*.zip
+*.pdb
+
+# 作業系統雜項
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.log
