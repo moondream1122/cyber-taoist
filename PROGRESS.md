@@ -1113,3 +1113,15 @@ TitleScreen (Control, PROCESS_MODE_ALWAYS)
 - `git rev-parse main` 與 `git rev-parse origin/main` 完全一致（`5d07507`），本地與遠端各 **638 個檔案**、差異 `0`。
 - `git status --porcelain` 為空（工作區乾淨），上游追蹤為 `origin/main`。
 - 本次為純版本控制與文件建置，**未修改任何遊戲程式碼**，故不需重跑 Godot 實機驗證。
+
+#### 29.5 全自動推送機制（PAT + `http.extraHeader`）
+> 為了繞開 DSH 沙盒無法執行 Git Credential Manager 具名管線的限制，改以 Fine-grained PAT 搭配單次 `http.extraHeader` 完成授權。
+
+- **憑證存放**：`.git/pat.txt`（Git 內部目錄，永不進入版控）；**不寫入** `.gitconfig`、`git remote -v` 或任何受版控檔案。
+- **推送腳本**：`.git/dk-push.ps1`，執行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .git\dk-push.ps1`：
+  1. 讀取 `.git/pat.txt` → 組 `Basic` 授權標頭 → `git -c http.extraHeader=... push -u origin main`。
+  2. `git` 的進度訊息走 stderr，腳本以字串化方式捕捉並改用 `$LASTEXITCODE` 判成敗（避免 PowerShell 將 stderr 誤判為終止性錯誤）。
+  3. 推送後自動 `fetch` 並比對 `main` 與 `origin/main` 的 SHA，輸出 `SYNC OK` 或 `SYNC MISMATCH`。
+- **編碼雷區**：`.ps1` 若含中文且為「無 BOM 的 UTF-8」，Windows PowerShell 5.1 會誤判為 ANSI 而解析失敗，故腳本主體採**純 ASCII**（與本檔 §6.2 第 6 條同源）。
+- **安全提醒**：token 可隨時於 GitHub → Settings → Developer settings 撤銷；撤銷後僅需更新 `.git/pat.txt`。
+- **驗證**：實測推送成功，`local == remote (6712db1)`，遠端 638 個檔案、差異 `0`。
