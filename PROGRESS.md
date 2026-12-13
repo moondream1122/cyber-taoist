@@ -1082,3 +1082,34 @@ TitleScreen (Control, PROCESS_MODE_ALWAYS)
 
 
 
+---
+
+### 二十九、GitHub 版本控制綁定（2026-12-13）
+
+> 專案正式納入 Git 版本控制並同步至 GitHub，建立日後協作與回溯的基礎。
+
+#### 29.1 倉庫資訊
+| 項目 | 內容 |
+|---|---|
+| 遠端倉庫 | `https://github.com/moondream1122/cyber-taoist` |
+| 分支 | `main`（已設定上游追蹤 `origin/main`） |
+| 提交身分 | `moondream1122 <lamgodx250@gmail.com>`（僅限本專案，未改動全域設定） |
+| 納入版控 | **638 個檔案**（scripts 136、assets 121、addons/godot_ai 339、scenes 15、tools、resources、project.godot、三份工程文件） |
+| 排除項目 | `.godot/` 快取、`.agents/` 技能包、`addons/.godot_ai_update/`、`__pycache__/`、`skills-lock.json`、孤兒檔 `tmp_p73_wire.png.import` |
+| 保留項目 | 全部 `.import` / `.uid` 側車檔（維持 Godot 匯入設定與 UID，換機 clone 不失效） |
+
+#### 29.2 提交歷史
+1. `1eade4b` chore: 初始化《賽博道士：電子符咒》版本控制
+2. `3b23014` Initial commit（GitHub 端既有 README）
+3. `5d07507` Merge remote-tracking branch 'origin/main'（合併遠端歷史，零覆蓋）
+4. 後續：補上完整 `README.md`（專案介紹、五大核心機制、操作鍵位、目錄結構、開發文件索引）
+
+#### 29.3 環境問題與解法
+- **`schannel` TLS 後端取不到憑證**：本機 `git ls-remote` 回報 `SEC_E_NO_CREDENTIALS (0x8009030e)`；已於**本專案**設定 `http.sslBackend=openssl` 修正（未改動全域設定）。
+- **沙盒無法完成 GCM 授權**：DSH 沙盒禁止子程序建立具名管線，Git Credential Manager 的 `sh/bash` 提示腳本回報 `couldn't create signal pipe, Win32 error 5`，因此推送需由使用者在一般終端機執行 `git push` 完成（已驗證成功）。
+- **安全網分支**：`backup-local-before-sync` 保留合併前的本地狀態，必要時可 `git reset --hard` 回復。
+
+#### 29.4 驗證結果
+- `git rev-parse main` 與 `git rev-parse origin/main` 完全一致（`5d07507`），本地與遠端各 **638 個檔案**、差異 `0`。
+- `git status --porcelain` 為空（工作區乾淨），上游追蹤為 `origin/main`。
+- 本次為純版本控制與文件建置，**未修改任何遊戲程式碼**，故不需重跑 Godot 實機驗證。
